@@ -1,7 +1,7 @@
 :root {
   --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   --sans: "Inter", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft JhengHei", system-ui, sans-serif;
-  --cloud-mask: url("assets/cloud.svg");
+  --cloud-mask: url("cloud.svg");
 }
 
 [data-theme="light"] {
@@ -28,7 +28,7 @@
   --nav-border: var(--glass-border);
   --nav-cloud: rgba(169, 123, 53, .08);
   --nav-pill: var(--glass-strong);
-  --page-bg: url("assets/age-of-wushu-light.png");
+  --page-bg: url("age-of-wushu-light.png");
   --backdrop-opacity: .62;
   --backdrop-fade: rgba(246, 247, 248, .72);
   --hero-text: #16202e;
@@ -58,7 +58,7 @@
   --nav-border: var(--glass-border);
   --nav-cloud: rgba(200, 164, 95, .1);
   --nav-pill: var(--glass-strong);
-  --page-bg: url("assets/age-of-wushu-dark.png");
+  --page-bg: url("age-of-wushu-dark.png");
   --backdrop-opacity: .42;
   --backdrop-fade: var(--bg);
   --hero-text: #f4f1ea;
