@@ -41,6 +41,11 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  function setLabel(id, label) {
+    const node = $(id);
+    node.setAttribute('aria-label', label);
+    node.setAttribute('title', label);
+  }
   const escapeHtml = (value) => String(value == null ? '' : value)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -61,7 +66,7 @@
     const label = lang === 'zh'
       ? (goingToLight ? '切換至淺色模式' : '切換至深色模式')
       : (goingToLight ? 'Switch to light mode' : 'Switch to dark mode');
-    $('themeToggle').setAttribute('aria-label', label);
+    setLabel('themeToggle', label);
     $('themeToggle').textContent = goingToLight ? '☀' : '☾';
   }
 
@@ -90,15 +95,15 @@
     $('pageTitle').textContent = t.pageTitle;
     $('subtitle').textContent = t.subtitle;
     $('tagline').textContent = t.tagline;
-    $('navNews').setAttribute('aria-label', t.navNews);
-    $('navDiscord').setAttribute('aria-label', t.navDiscord);
+    setLabel('navNews', t.navNews);
+    setLabel('navDiscord', t.navDiscord);
     $('sourcePrefix').textContent = t.sourcePrefix;
     $('sourceNews').textContent = t.sourceNews;
     $('sourceSuffix').textContent = t.sourceSuffix;
     $('footerNote').textContent = t.footerNote;
     $('emptyState').textContent = t.empty;
     $('langLabel').textContent = t.langLabel;
-    $('langToggle').setAttribute('aria-label', t.langAria);
+    setLabel('langToggle', t.langAria);
     updateThemeButton();
   }
 

@@ -78,6 +78,11 @@
 
   const state = { year: 'all', query: '', category: 'all' };
   const $ = (id) => document.getElementById(id);
+  function setLabel(id, label) {
+    const node = $(id);
+    node.setAttribute('aria-label', label);
+    node.setAttribute('title', label);
+  }
   const escapeHtml = (value) => String(value == null ? '' : value)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -98,7 +103,7 @@
     const label = lang === 'zh'
       ? (goingToLight ? '切換至淺色模式' : '切換至深色模式')
       : (goingToLight ? 'Switch to light mode' : 'Switch to dark mode');
-    $('themeToggle').setAttribute('aria-label', label);
+    setLabel('themeToggle', label);
     $('themeToggle').textContent = goingToLight ? '☀' : '☾';
   }
 
@@ -162,8 +167,8 @@
     $('pageTitle').textContent = t.pageTitle;
     $('tagline').textContent = t.tagline;
     $('subtitle').textContent = t.subtitle;
-    $('navDiscord').setAttribute('aria-label', t.navDiscord);
-    $('navNews').setAttribute('aria-label', t.navNews);
+    setLabel('navDiscord', t.navDiscord);
+    setLabel('navNews', t.navNews);
     $('searchLabel').textContent = t.searchLabel;
     $('categoryLabel').textContent = t.categoryLabel;
     updateCategoryOptions();
@@ -176,7 +181,7 @@
     $('sourceSuffix').textContent = t.sourceSuffix;
     $('footerNote').textContent = t.footerNote;
     $('langLabel').textContent = t.langLabel;
-    $('langToggle').setAttribute('aria-label', t.langAria);
+    setLabel('langToggle', t.langAria);
 
     const allYearTab = document.querySelector('.year-tab[data-year="all"]');
     if (allYearTab) allYearTab.textContent = t.allYears;
