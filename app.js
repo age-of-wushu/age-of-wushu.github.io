@@ -9,6 +9,7 @@
       tagline: 'Every change leaves a mark on the world. Follow the journey, one update at a time.',
       subtitle: 'Fan-compiled notes on the systems, martial arts, events and refinements announced for the game, gathered from the Chinese version.',
       navDiscord: 'Discord',
+      navNews: 'Official news',
       searchLabel: 'Search',
       categoryLabel: 'Category',
       placeholder: 'Search updates…',
@@ -44,6 +45,7 @@
       tagline: '每一次改動都在江湖留下痕跡，循著足跡走過每段旅程。',
       subtitle: '彙整中國版本公告的系統、武學、活動與調整，整理成繁體中文摘要。',
       navDiscord: 'Discord',
+      navNews: '官方消息',
       searchLabel: '搜尋',
       categoryLabel: '分類',
       placeholder: '搜尋更新…',
@@ -161,6 +163,7 @@
     $('tagline').textContent = t.tagline;
     $('subtitle').textContent = t.subtitle;
     $('navDiscord').setAttribute('aria-label', t.navDiscord);
+    $('navNews').setAttribute('aria-label', t.navNews);
     $('searchLabel').textContent = t.searchLabel;
     $('categoryLabel').textContent = t.categoryLabel;
     updateCategoryOptions();

@@ -635,6 +635,77 @@ footer a:hover { color: var(--gold); border-color: var(--gold); }
 }
 .lang-toggle:hover { background: var(--gold); color: var(--gold-ink); }
 
+.news-button.current { border-color: var(--gold); color: var(--gold); }
+.news-icon { width: 16px; height: 16px; fill: currentColor; }
+
+.news-year { margin: 0 0 32px; }
+.news-year-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 13px;
+  padding: 0 2px;
+}
+.news-year-heading h2 {
+  margin: 0;
+  color: var(--hero-text);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+}
+.news-year-heading span {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: border-color .2s, transform .2s;
+}
+.news-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+.news-date {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.news-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.35;
+}
+.news-card h3 a { color: var(--text); text-decoration: none; }
+.news-card h3 a:hover { color: var(--gold); }
+.news-excerpt { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.news-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.news-link:hover { border-color: var(--gold); }
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -652,6 +723,10 @@ footer a:hover { color: var(--gold); border-color: var(--gold); }
   .brand img { height: 30px; }
   .nav-actions { gap: 8px; }
   .theme-button { width: 32px; height: 32px; border-radius: 9px; font-size: 14px; }
+  .news-button { width: 32px; height: 32px; border-radius: 9px; }
+  .news-icon { width: 15px; height: 15px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-year-heading h2 { font-size: 24px; }
   .hero-inner { padding: 20px 18px 22px; }
   .eyebrow { font-size: 9px; }
   h1 { font-size: 26px; }
