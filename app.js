@@ -30,7 +30,6 @@
       notice: 'Official notice',
       details: 'Details',
       keyChanges: 'Key changes',
-      notStated: 'Not stated',
       categories: {
         major: 'Major Content',
         pvp: 'Gameplay & PvP',
@@ -67,7 +66,6 @@
       notice: '官方公告',
       details: '詳細內容',
       keyChanges: '重點異動',
-      notStated: '未標示',
       categories: {
         major: '主要內容',
         pvp: '玩法與對戰',
@@ -79,42 +77,25 @@
     }
   };
 
+  const shared = window.SiteCommon;
+  const $ = shared.$;
+  const setLabel = shared.setLabel;
+  const escapeHtml = shared.escapeHtml;
+  const writeStore = shared.writeStore;
+
   const state = { year: 'all', query: '', category: 'all' };
-  const $ = (id) => document.getElementById(id);
-  function setLabel(id, label) {
-    const node = $(id);
-    node.setAttribute('aria-label', label);
-    node.setAttribute('title', label);
-  }
-  const escapeHtml = (value) => String(value == null ? '' : value)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-
-  function readStore(key, fallback) {
-    try { const value = localStorage.getItem(key); return value === null ? fallback : value; }
-    catch (error) { return fallback; }
-  }
-  function writeStore(key, value) {
-    try { localStorage.setItem(key, value); } catch (error) { /* file:// may block storage */ }
-  }
-
-  let lang = readStore('9y-lang', 'en') === 'zh' ? 'zh' : 'en';
-  let theme = readStore('9y-theme', 'dark') === 'light' ? 'light' : 'dark';
+  let lang = shared.getInitialLang();
+  let theme = shared.getInitialTheme();
 
   function updateThemeButton() {
-    const goingToLight = theme !== 'light';
-    const label = lang === 'zh'
-      ? (goingToLight ? '切換至淺色模式' : '切換至深色模式')
-      : (goingToLight ? 'Switch to light mode' : 'Switch to dark mode');
-    setLabel('themeToggle', label);
-    $('themeToggle').textContent = goingToLight ? '☀' : '☾';
+    shared.updateThemeButton(lang, theme);
   }
 
   function initTheme() {
-    document.documentElement.dataset.theme = theme;
+    shared.applyTheme(theme);
     $('themeToggle').addEventListener('click', () => {
       theme = theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = theme;
+      shared.applyTheme(theme);
       writeStore('9y-theme', theme);
       updateThemeButton();
     });
@@ -144,11 +125,6 @@
 
   function titleFor(update) { return lang === 'zh' ? textFor(update, 'title') : update.titleEn; }
   function changesFor(update) { return textFor(update, 'keyChanges') || []; }
-
-  function versionFor(update) {
-    const match = String(textFor(update, 'sourceNote') || '').match(/v\d+(?:\.\d+)+/i);
-    return match ? match[0] : null;
-  }
 
   function updateCategoryOptions() {
     const t = I18N[lang];

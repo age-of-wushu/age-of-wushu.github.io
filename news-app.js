@@ -40,41 +40,24 @@
     }
   };
 
-  const $ = (id) => document.getElementById(id);
-  function setLabel(id, label) {
-    const node = $(id);
-    node.setAttribute('aria-label', label);
-    node.setAttribute('title', label);
-  }
-  const escapeHtml = (value) => String(value == null ? '' : value)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const shared = window.SiteCommon;
+  const $ = shared.$;
+  const setLabel = shared.setLabel;
+  const escapeHtml = shared.escapeHtml;
+  const writeStore = shared.writeStore;
 
-  function readStore(key, fallback) {
-    try { const value = localStorage.getItem(key); return value === null ? fallback : value; }
-    catch (error) { return fallback; }
-  }
-  function writeStore(key, value) {
-    try { localStorage.setItem(key, value); } catch (error) { /* file:// may block storage */ }
-  }
-
-  let lang = readStore('9y-lang', 'en') === 'zh' ? 'zh' : 'en';
-  let theme = readStore('9y-theme', 'dark') === 'light' ? 'light' : 'dark';
+  let lang = shared.getInitialLang();
+  let theme = shared.getInitialTheme();
 
   function updateThemeButton() {
-    const goingToLight = theme !== 'light';
-    const label = lang === 'zh'
-      ? (goingToLight ? '切換至淺色模式' : '切換至深色模式')
-      : (goingToLight ? 'Switch to light mode' : 'Switch to dark mode');
-    setLabel('themeToggle', label);
-    $('themeToggle').textContent = goingToLight ? '☀' : '☾';
+    shared.updateThemeButton(lang, theme);
   }
 
   function initTheme() {
-    document.documentElement.dataset.theme = theme;
+    shared.applyTheme(theme);
     $('themeToggle').addEventListener('click', () => {
       theme = theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = theme;
+      shared.applyTheme(theme);
       writeStore('9y-theme', theme);
       updateThemeButton();
     });
