@@ -184,6 +184,9 @@
     $('footerNote').textContent = t.footerNote;
     $('langLabel').textContent = t.langLabel;
     setLabel('langToggle', t.langAria);
+    const jumpLabel = $('currentPatchJumpLabel');
+    if (jumpLabel) jumpLabel.textContent = t.currentPatch;
+    setLabel('currentPatchJump', t.currentPatch);
 
     const allYearTab = document.querySelector('.year-tab[data-year="all"]');
     if (allYearTab) allYearTab.textContent = t.allYears;
@@ -269,8 +272,8 @@
       ? `<span class="current-patch-tag"><span class="current-patch-icon" aria-hidden="true">✦</span><span>${escapeHtml(t.currentPatch)}</span></span>`
       : '';
     return `
-      <article class="card">
-        <details class="card-details">
+      <article class="card"${isCurrentPatch ? ' id="current-patch-card"' : ''} data-date="${escapeHtml(update.date)}">
+        <details class="card-details"${isCurrentPatch ? ' id="current-patch-details"' : ''}>
           <summary class="card-summary">
             <div class="card-rail">
               <div class="date-group">
@@ -338,9 +341,30 @@
     timeline.innerHTML = html;
   }
 
+  function jumpToCurrentPatch() {
+    state.year = 'all';
+    state.category = 'all';
+    state.query = '';
+    const search = $('searchInput');
+    const category = $('categoryFilter');
+    if (search) search.value = '';
+    if (category) category.value = 'all';
+    setActive('.year-tab', 'year', 'all');
+    renderTimeline();
+    const card = document.getElementById('current-patch-card');
+    const details = document.getElementById('current-patch-details');
+    if (details) details.open = true;
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('jump-highlight');
+      window.setTimeout(() => card.classList.remove('jump-highlight'), 1600);
+    }
+  }
+
   initTheme();
   initFilters();
   initLang();
+  $('currentPatchJump').addEventListener('click', jumpToCurrentPatch);
   applyStaticText();
   renderTimeline();
 })();
