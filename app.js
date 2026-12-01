@@ -17,6 +17,7 @@
       allCategories: 'All categories',
       updateSuffix: 'updates',
       empty: 'No updates match these filters.',
+      currentPatch: 'Current Patch',
       sourcePrefix: 'Sources: ',
       announcements: 'Jianghu Announcements',
       sourceJoin: ' and ',
@@ -53,6 +54,7 @@
       allCategories: '所有分類',
       updateSuffix: '則更新',
       empty: '沒有符合條件的更新。',
+      currentPatch: '當前版本',
       sourcePrefix: '資料來源：',
       announcements: '江湖公告',
       sourceJoin: '與',
@@ -262,15 +264,22 @@
     const category = categoryFor(update);
     const changes = changesFor(update);
     const [dateTop, dateBottom] = dateParts(update.date);
+    const isCurrentPatch = update.date === '2023-01-11';
+    const currentPatchTag = isCurrentPatch
+      ? `<span class="current-patch-tag"><span class="current-patch-icon" aria-hidden="true">✦</span><span>${escapeHtml(t.currentPatch)}</span></span>`
+      : '';
     return `
       <article class="card">
         <details class="card-details">
           <summary class="card-summary">
             <div class="card-rail">
-              <time class="date" datetime="${escapeHtml(update.date)}">
-                <span class="date-primary">${escapeHtml(dateTop)}</span>
-                <span class="date-secondary">${escapeHtml(dateBottom)}</span>
-              </time>
+              <div class="date-group">
+                <time class="date" datetime="${escapeHtml(update.date)}">
+                  <span class="date-primary">${escapeHtml(dateTop)}</span>
+                  <span class="date-secondary">${escapeHtml(dateBottom)}</span>
+                </time>
+                ${currentPatchTag}
+              </div>
             </div>
             <div class="card-main">
               <div class="card-meta">
