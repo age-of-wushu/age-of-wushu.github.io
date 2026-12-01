@@ -274,11 +274,11 @@
           <summary class="card-summary">
             <div class="card-rail">
               <div class="date-group">
+                ${currentPatchTag}
                 <time class="date" datetime="${escapeHtml(update.date)}">
                   <span class="date-primary">${escapeHtml(dateTop)}</span>
                   <span class="date-secondary">${escapeHtml(dateBottom)}</span>
                 </time>
-                ${currentPatchTag}
               </div>
             </div>
             <div class="card-main">
