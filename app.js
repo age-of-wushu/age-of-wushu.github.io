@@ -1,4 +1,5 @@
 (function () {
+  const CURRENT_PATCH_DATE = '2023-01-11';
   const updates = (window.UPDATES || []).slice().sort((a, b) => b.date.localeCompare(a.date));
 
   const I18N = {
@@ -184,9 +185,13 @@
     $('footerNote').textContent = t.footerNote;
     $('langLabel').textContent = t.langLabel;
     setLabel('langToggle', t.langAria);
+    const jumpBtn = $('currentPatchJump');
     const jumpLabel = $('currentPatchJumpLabel');
     if (jumpLabel) jumpLabel.textContent = t.currentPatch;
-    setLabel('currentPatchJump', t.currentPatch);
+    if (jumpBtn) {
+      setLabel('currentPatchJump', t.currentPatch);
+      jumpBtn.hidden = !CURRENT_PATCH_DATE;
+    }
 
     const allYearTab = document.querySelector('.year-tab[data-year="all"]');
     if (allYearTab) allYearTab.textContent = t.allYears;
@@ -267,7 +272,7 @@
     const category = categoryFor(update);
     const changes = changesFor(update);
     const [dateTop, dateBottom] = dateParts(update.date);
-    const isCurrentPatch = update.date === '2023-01-11';
+    const isCurrentPatch = update.date === CURRENT_PATCH_DATE;
     const currentPatchTag = isCurrentPatch
       ? `<span class="current-patch-tag"><span class="current-patch-icon" aria-hidden="true">✦</span><span>${escapeHtml(t.currentPatch)}</span></span>`
       : '';
@@ -342,6 +347,7 @@
   }
 
   function jumpToCurrentPatch() {
+    if (!CURRENT_PATCH_DATE) return;
     state.year = 'all';
     state.category = 'all';
     state.query = '';
@@ -352,7 +358,7 @@
     setActive('.year-tab', 'year', 'all');
     renderTimeline();
     const card = document.getElementById('current-patch-card');
-    const details = document.getElementById('current-patch-details');
+    const details = card ? card.querySelector('.card-details') : null;
     if (details) details.open = true;
     if (card) {
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
