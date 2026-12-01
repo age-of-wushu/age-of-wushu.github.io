@@ -334,9 +334,11 @@
     setActive('.year-tab', 'year', 'all');
     renderTimeline();
     const card = document.getElementById('current-patch-card');
-    const details = card ? card.querySelector('.card-details') : null;
-    if (details) details.open = true;
     if (card) {
+      const yearGroup = card.closest('.year-group');
+      if (yearGroup) yearGroup.open = true;
+      const details = card.querySelector('.card-details');
+      if (details) details.open = true;
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       card.classList.add('jump-highlight');
       window.setTimeout(() => card.classList.remove('jump-highlight'), 1600);
